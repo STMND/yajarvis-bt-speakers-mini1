@@ -1,7 +1,7 @@
 {
   "id": "bt-speakers-mini1",
   "name": "Bluetooth-колонки (Мини 1)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Вывод всего звука Яндекс Станции Мини 1 (YNDX-0004) на внешние Bluetooth-колонки через штатный Broadcom BSA: музыка, Алиса, Джарвис и системные звуки, режим «только BT» или «вместе со Станцией».",
   "author": "STMND",
   "homepage": "https://github.com/STMND/yajarvis-bt-speakers-mini1",

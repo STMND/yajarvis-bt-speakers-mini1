@@ -1,6 +1,6 @@
 [package]
 name = "bt-speakers-mini1"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2024"
 description = "YaJarvis Bluetooth A2DP Source plugin for Yandex Station Mini 1 (YNDX-0004) using Broadcom BSA"
 license = "MIT"
