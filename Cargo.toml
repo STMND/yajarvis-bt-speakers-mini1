@@ -1,0 +1,20 @@
+[package]
+name = "bt-speakers-mini1"
+version = "1.0.0"
+edition = "2024"
+description = "YaJarvis Bluetooth A2DP Source plugin for Yandex Station Mini 1 (YNDX-0004) using Broadcom BSA"
+license = "MIT"
+publish = false
+
+[dependencies]
+jarvis-plugin-sdk = { git = "https://github.com/newfpv/YaJarvis", tag = "v0.11.6", features = ["process"] }
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", default-features = false, features = ["io-util", "macros", "net", "process", "rt", "sync", "time"] }
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+strip = true

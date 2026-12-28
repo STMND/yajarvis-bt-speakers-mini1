@@ -1,0 +1,80 @@
+{
+  "id": "bt-speakers-mini1",
+  "name": "Bluetooth-колонки (Мини 1)",
+  "version": "1.0.0",
+  "description": "Вывод всего звука Яндекс Станции Мини 1 (YNDX-0004) на внешние Bluetooth-колонки через штатный Broadcom BSA: музыка, Алиса, Джарвис и системные звуки, режим «только BT» или «вместе со Станцией».",
+  "author": "STMND",
+  "homepage": "https://github.com/STMND/yajarvis-bt-speakers-mini1",
+  "kind": "rust",
+  "arch": "arm64",
+  "main": "bt-speakers-mini1",
+  "api": 2,
+  "category": "media",
+  "icon": "icon.svg",
+  "provides": ["tools", "commands"],
+  "permissions": ["tools", "commands", "say"],
+  "min_core": "0.11.6",
+  "settings": [
+    {
+      "key": "mode",
+      "label": "Куда выводить звук",
+      "type": "select",
+      "options": [
+        "Только Bluetooth-колонка",
+        "Станция и Bluetooth-колонка"
+      ],
+      "default": "Только Bluetooth-колонка",
+      "hint": "Переключается мгновенно, даже во время воспроизведения. По умолчанию весь звук идёт только во внешнюю колонку; во втором режиме играют одновременно обе."
+    },
+    {
+      "key": "auto_connect",
+      "label": "Автоподключение",
+      "type": "bool",
+      "default": true,
+      "hint": "Автоматически переподключать последнюю использованную колонку после перезагрузки Станции или разрыва связи. Если колонку отключили вручную, плагин не будет возвращать её сам."
+    },
+    {
+      "key": "follow_volume",
+      "label": "Синхронизация громкости",
+      "type": "bool",
+      "default": true,
+      "hint": "Регулировка громкости на Станции (голосом, жестами или из панели) управляет громкостью Bluetooth-колонки."
+    },
+    {
+      "key": "station_delay",
+      "section": "Синхронизация в двойном режиме",
+      "label": "Задержка динамика Станции",
+      "type": "range",
+      "min": 0,
+      "max": 600,
+      "step": 10,
+      "unit": " мс",
+      "default": 200,
+      "hint": "Компенсирует задержку Bluetooth при одновременной работе Станции и внешней колонки. Если встроенный динамик спешит — увеличьте значение, если отстаёт — уменьшите."
+    },
+    {
+      "key": "names",
+      "section": "Свои названия колонок (необязательно)",
+      "label": "Псевдонимы",
+      "type": "table",
+      "hint": "Позволяет обращаться к колонке по-русски, например «кухня» вместо «JBL Flip 5».",
+      "add_label": "Добавить название",
+      "item_label": "Псевдоним",
+      "max_items": 20,
+      "columns": [
+        { "key": "phrase", "label": "Как называть" },
+        { "key": "device", "label": "Имя в Bluetooth или MAC" }
+      ],
+      "fields": [
+        { "key": "phrase", "label": "Голосовое название", "type": "text" },
+        { "key": "device", "label": "Имя колонки в Bluetooth или MAC-адрес", "type": "text" }
+      ]
+    }
+  ],
+  "actions": [
+    { "id": "connect", "label": "Найти и подключить колонку" },
+    { "id": "speakers", "label": "Сохранённые колонки" },
+    { "id": "status", "label": "Состояние Bluetooth" },
+    { "id": "disconnect", "label": "Вернуть звук на Станцию" }
+  ]
+}
